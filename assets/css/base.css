@@ -1,0 +1,134 @@
+/* ==========================================================================
+   base.css — токены, сброс и общие правила страницы (шаг 09).
+   Новое по сравнению с 08: два явных шрифта (текст и заголовки),
+   мягкие оттенки для плашек и общая типографика для внутренних страниц.
+   ========================================================================== */
+
+:root {
+  /* Фирменные цвета студии */
+  --color-ink: #1a1a1a;
+  --color-text: #333;
+  --color-paper: #fff;
+  --color-paper-soft: #fcfcfc;
+  --color-gold: #dcae08;
+  --color-gold-soft: #fdf3d7;
+  --color-violet: #950fd3;
+  --color-green: #22bb04;
+
+  /* Геометрия */
+  --container: 1230px;
+  --radius: 12px;
+
+  /* Шрифты только системные: внешние не подключаем, сайт работает офлайн.
+     Georgia есть и в Windows, и в macOS, и на телефонах. */
+  --font-body: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Заголовки — серифные: так сайт студии отличает «голос» от служебного текста */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+/* Блокировка прокрутки, когда открыто мобильное меню */
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* Общая сетка: центрируем контент и держим поля 15px */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Надзаголовок: маленькая золотая строка перед крупным заголовком */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 34px;
+  height: 2px;
+  background-color: var(--color-gold);
+}
+
+/* Заголовок, который видят только скринридеры и поисковые роботы */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Клавиатурный фокус: видно, где находится пользователь */
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Ссылка «пропустить меню»: появляется только при переходе с клавиатуры */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 300;
+  padding: 10px 16px;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 0.9rem;
+  border-radius: 8px;
+  transform: translateY(-200%);
+  transition: transform 0.2s linear;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}

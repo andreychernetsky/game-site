@@ -1,0 +1,1149 @@
+/* ==========================================================================
+   09 · Настольные игры — каталог игротеки
+   Модуль пришёл из урока 05 и подключён к странице направления: тот же каталог
+   с поиском, фильтрами, сортировкой, страницами и модальным окном, но в палитре
+   сайта студии (белый лист, чёрный текст, золото вместо лайма).
+
+   Порядок разделов:
+     1. Токены (цвета, шрифты, отступы)
+     2. Сброс и база
+     3. Утилиты и типографика
+     4. Панель фильтрации
+     5. Счётчик результатов
+     6. Сетка и карточка игры
+     7. Пустое состояние
+     8. Постраничная навигация
+     9. Модальное окно
+    10. Адаптив
+    11. Уменьшенное движение
+
+   Шапку и подвал каталог больше не рисует сам: они общие для всего сайта
+   (header.css и footer.css).
+   ========================================================================== */
+
+/* ---------- 1. Токены ---------- */
+:root {
+  /* Чёрный: текст, активные элементы, обводки */
+  --ink: #1a1a1a;
+  --ink-2: #2b2b2b;
+  --ink-3: #3d3d3d;
+
+  /* Светлые поверхности */
+  --paper: #ffffff;
+  --paper-2: #fcfcfc;
+  --paper-3: #ffffff;
+
+  /* Золото — заливки кнопок и подсветки, как на остальных страницах */
+  --lime: #dcae08;
+  --lime-soft: #fdf3d7;
+  --lime-deep: #c49a06;
+
+  --text: #333333;
+  --muted: #6f6f6f;
+  --muted-2: #9a9a9a;
+  --line: rgba(26, 26, 26, 0.12);
+  --line-strong: rgba(26, 26, 26, 0.24);
+  --card-line: rgba(26, 26, 26, 0.1);
+
+  /* Шрифты берём из base.css: внешние не подключаем, сайт работает офлайн */
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-body);
+
+  --wrap: 1230px;
+  --pad: 15px;
+  --radius: 16px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- 2. Сброс и база ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scrollbar-color: var(--line-strong) var(--paper-2);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+button, input, select { font: inherit; color: inherit; }
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3, h4, p, dl, dd, figure, blockquote { margin: 0; }
+
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+::selection { background: var(--lime); color: var(--ink); }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Пока открыто модальное окно, страница под ним не прокручивается */
+html.is-locked { overflow: hidden; }
+
+/* ---------- 3. Утилиты и типографика ---------- */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  transform: translateY(-160%);
+  transition: transform 0.25s var(--ease);
+}
+.skip-link:focus { transform: none; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+  position: relative;
+  z-index: 1;
+}
+
+/* Дочерние элементы грида должны уметь сжиматься уже своего содержимого */
+.section__head > *,
+.controls__row > * {
+  min-width: 0;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  display: inline-block;
+  vertical-align: -0.14em;
+}
+
+.section { padding: clamp(40px, 5vw, 64px) 0; position: relative; }
+
+/* Каталог — светлая «комната» страницы направления */
+.catalog {
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+}
+
+section[id] { scroll-margin-top: 24px; }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--lime);
+}
+
+.eyebrow__rule {
+  width: 38px;
+  height: 2px;
+  background: var(--lime);
+  border-radius: 2px;
+}
+
+.section__title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(36px, 4.6vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  margin-top: 16px;
+  color: var(--ink);
+}
+
+.section__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: clamp(26px, 3.5vw, 38px);
+}
+
+.section__note {
+  max-width: 52ch;
+  margin-top: 14px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* Кнопки нужны в пустом состоянии и в сбросе */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+  white-space: nowrap;
+}
+
+.btn .icon { font-size: 15px; transition: transform 0.3s var(--ease); }
+
+.btn--ghost {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background: var(--paper);
+}
+.btn--ghost:hover {
+  border-color: var(--ink);
+  background: var(--paper-2);
+  transform: translateY(-2px);
+}
+
+.btn--sm { padding: 12px 20px; font-size: 10.5px; }
+
+/* ---------- 4. Панель фильтрации ---------- */
+.controls {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 18px 40px -34px rgba(2, 51, 30, 0.5);
+}
+
+.controls__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 12px;
+}
+
+/* Поиск */
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search__icon {
+  position: absolute;
+  left: 17px;
+  font-size: 17px;
+  color: var(--muted-2);
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  padding: 14px 18px 14px 46px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search input::placeholder { color: var(--muted-2); }
+.search input:hover { border-color: var(--line-strong); }
+.search input:focus {
+  outline: none;
+  border-color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 0 0 3px var(--lime-soft);
+}
+
+/* Сортировка */
+.select {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select select {
+  width: 100%;
+  padding: 14px 42px 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+.select select:hover { border-color: var(--line-strong); }
+.select select:focus { outline: none; border-color: var(--ink); background: var(--paper); }
+.select select option { background: var(--paper); color: var(--ink); }
+
+.select__arrow {
+  position: absolute;
+  right: 17px;
+  font-size: 15px;
+  transform: rotate(90deg);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* Пилюли жанров: их печатает renderFilters() */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* Пока пилюли не отрисованы (ранние шаги курса), пустая полоса не нужна */
+.filters:empty { display: none; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+.chip:hover { border-color: var(--ink); transform: translateY(-1px); }
+
+/* Счётчик внутри пилюли: цифра всегда рядом с названием жанра */
+.chip span {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted-2);
+  transition: color 0.25s;
+}
+
+.chip.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--lime);
+}
+.chip.is-active span { color: var(--lime); opacity: 0.75; }
+
+/* Легенда: расшифровка иконок карточки */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--muted-2);
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend .icon { font-size: 13px; }
+.legend__title { color: var(--muted); }
+
+.legend__age {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 19px;
+  padding: 0 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+/* В легенде точки всегда «две из четырёх» — как пример шкалы сложности */
+.legend__dots { display: inline-flex; align-items: center; gap: 3px; }
+.legend__dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(2, 51, 30, 0.2);
+}
+.legend__dots i.on { background: var(--ink); }
+
+/* ---------- 5. Счётчик результатов ---------- */
+.catalog__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 22px 0 20px;
+}
+
+.catalog__count {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.catalog__count b { color: var(--ink); font-weight: 700; }
+
+.reset {
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.reset:hover { color: var(--ink); }
+
+/* ---------- 6. Сетка и карточка игры ---------- */
+/* auto-fill + minmax: колонки сами пересчитываются под ширину контейнера */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--card-line);
+  box-shadow: 0 14px 30px -24px rgba(2, 51, 30, 0.55);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s, border-color 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(2, 51, 30, 0.26);
+  box-shadow: 0 26px 44px -30px rgba(2, 51, 30, 0.65);
+}
+
+.card:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Изображение коробки: квадрат, картинка вписана целиком */
+.card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--card-line);
+  overflow: hidden;
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* multiply убирает белый фон вокруг коробки */
+  mix-blend-mode: multiply;
+  transition: transform 0.5s var(--ease);
+}
+
+.card:hover .card__media img { transform: scale(1.045) rotate(-0.4deg); }
+
+/* Круглая стрелка появляется при наведении — подсказка «карточка кликабельна» */
+.card__arrow {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: 16px;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.3s, transform 0.4s var(--ease);
+  pointer-events: none;
+}
+
+.card:hover .card__arrow,
+.card:focus-within .card__arrow { opacity: 1; transform: none; }
+
+/* Плашка «Дополнение» / «Подарочное издание» */
+.card__kind {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 18px;
+}
+
+.card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Бейдж жанра: цвет зависит от genreKey */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tag::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.tag--euro { color: #2c5a45; background: rgba(44, 90, 69, 0.11); }
+.tag--strategy { color: #a14a2a; background: rgba(161, 74, 42, 0.12); }
+.tag--duel { color: #866316; background: rgba(197, 245, 109, 0.5); }
+.tag--family { color: #2b6072; background: rgba(43, 96, 114, 0.11); }
+.tag--party { color: #9c3757; background: rgba(156, 55, 87, 0.11); }
+.tag--coop { color: #35607a; background: rgba(53, 96, 122, 0.13); }
+.tag--kids { color: #6d5a10; background: rgba(200, 162, 46, 0.19); }
+
+/* Порядковый номер игры: 01, 02, 03 … */
+.card__num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.card h3 {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.005em;
+  margin: 9px 0 7px;
+  color: var(--ink);
+}
+
+.card__tagline {
+  font-size: 12.8px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+/* Метаданные прижаты к низу карточки: margin-top: auto */
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 13px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.card__meta span { display: inline-flex; align-items: center; gap: 5px; }
+.card__meta .icon { font-size: 14px; color: var(--muted-2); }
+
+.card__age {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 19px;
+  padding: 0 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Индикатор сложности: четыре точки, закрашены complexity штук */
+.dots { display: inline-flex; align-items: center; gap: 3px; }
+.dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(2, 51, 30, 0.18);
+}
+.dots i.on { background: var(--ink); }
+
+/* Прозрачная кнопка на всю карточку: клик по любому месту открывает окно */
+.card__open {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+}
+.card__open:focus-visible { outline: none; }
+
+/* ---------- 7. Пустое состояние ---------- */
+.empty {
+  padding: 60px 24px;
+  text-align: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+.empty__title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.empty__text {
+  max-width: 44ch;
+  margin: 0 auto 22px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.noscript {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- 8. Постраничная навигация ---------- */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.pager[hidden] { display: none; }
+
+/* Круглая кнопка страницы: в покое крем с обводкой, активная — тёмно-зелёная */
+.pager__num {
+  min-width: 46px;
+  height: 46px;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+.pager__num:hover { border-color: var(--ink); transform: translateY(-1px); }
+.pager__num.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--lime);
+  cursor: default;
+}
+
+.pager__gap {
+  min-width: 18px;
+  text-align: center;
+  color: var(--muted-2);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+}
+
+/* «Старее →» — лаймовая пилюля, как на образце */
+.pager__next {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  margin-left: 8px;
+  padding: 0 24px;
+  border: 1px solid var(--lime);
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s, transform 0.25s;
+}
+.pager__next .icon { font-size: 16px; transition: transform 0.25s; }
+.pager__next:hover { background: var(--lime-deep); border-color: var(--lime-deep); }
+.pager__next:hover .icon { transform: translateX(3px); }
+.pager__next:disabled {
+  opacity: 0.45;
+  cursor: default;
+  background: var(--paper-2);
+  border-color: var(--line-strong);
+  color: var(--muted);
+}
+.pager__next:disabled .icon { transform: none; }
+
+/* ---------- 9. Модальное окно ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+/* Атрибут hidden сильнее display: grid из правила выше */
+.modal[hidden] { display: none; }
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 51, 30, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.35s ease both;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(1060px, 100%);
+  /* Высота задана явно: иначе правая колонка растягивает окно и подвал со стрелками
+     уезжает за край. Текст внутри прокручивается, подвал остаётся на месте. */
+  height: min(88vh, 880px);
+  max-height: min(88vh, 880px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 50px 90px -40px rgba(2, 51, 30, 0.55);
+  animation: modalIn 0.45s var(--ease) both;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Левая колонка: крупная коробка на тёплом фоне */
+.modal__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 30px;
+  background: var(--paper-2);
+  border-right: 1px solid var(--card-line);
+  overflow: hidden;
+}
+
+.modal__media img {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.modal__kind {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Кнопка закрытия: крестик в правом верхнем углу окна */
+.modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.35s var(--ease), border-color 0.3s, color 0.3s;
+}
+.modal__close:hover {
+  background: var(--ink);
+  color: var(--lime);
+  border-color: var(--ink);
+  transform: rotate(90deg);
+}
+
+/* Правая колонка: колонка из двух частей — прокручиваемый текст и постоянный подвал.
+   Благодаря этому стрелки ← → и счётчик видны всегда, даже если описание длинное. */
+.modal__content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.modal__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 34px 36px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.modal__scroll::-webkit-scrollbar { width: 8px; }
+.modal__scroll::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+
+.modal__eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.modal__title {
+  font-family: var(--font-serif);
+  font-size: clamp(27px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 10px 0 6px;
+  color: var(--ink);
+}
+
+.modal__sub {
+  min-height: 14px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.modal__lead {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.42;
+  color: var(--ink-2);
+  margin: 18px 0 4px;
+}
+
+/* Блок характеристик: игроки / время / возраст / сложность */
+.specs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.spec {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.spec dt {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.spec dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  font-family: var(--font-serif);
+  font-size: 17.5px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.spec dd .icon { font-size: 14px; color: var(--muted-2); }
+.spec .dots i { width: 6px; height: 6px; background: rgba(2, 51, 30, 0.16); }
+.spec .dots i.on { background: var(--ink); }
+
+.modal__copy p {
+  font-size: 13.8px;
+  line-height: 1.68;
+  color: var(--ink-2);
+  margin-bottom: 12px;
+}
+
+.modal__label {
+  margin: 22px 0 10px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+/* Теги механик */
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chips span {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* Выделенный блок «Почему стоит» */
+.why {
+  margin-top: 24px;
+  padding: 16px 20px 18px;
+  background: var(--lime-soft);
+  border-left: 3px solid var(--lime);
+  border-radius: 0 8px 8px 0;
+}
+.why__label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.why p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* Подвал окна: автор/издатель слева, перелистывание справа.
+   Не прокручивается вместе с текстом — стрелки всегда на виду. */
+.modal__foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 14px 36px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.modal__publisher {
+  max-width: 58%;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  color: var(--muted-2);
+}
+
+.modal__nav { display: flex; align-items: center; gap: 10px; }
+
+/* Стрелки ← →: тёмно-зелёные с лаймовым значком, как активная страница пейджера */
+.round-btn {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--lime);
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+.round-btn .icon { font-size: 16px; }
+.round-btn:hover {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.modal__counter {
+  min-width: 52px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 10. Адаптив ---------- */
+@media (max-width: 980px) {
+  .section__head { flex-direction: column; gap: 22px; }
+
+  .modal__dialog {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    max-height: 92vh;
+  }
+  .modal__media {
+    flex: 0 0 230px;
+    height: 230px;
+    padding: 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--card-line);
+  }
+  .modal__media img { max-height: 195px; }
+  .modal__content {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .modal__scroll { padding: 24px 24px 8px; }
+  .modal__foot { padding: 12px 24px 16px; }
+}
+
+@media (max-width: 720px) {
+  .controls__row { grid-template-columns: 1fr; }
+  .catalog__bar { flex-wrap: wrap; }
+
+  .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .card h3 { font-size: 19px; }
+}
+
+@media (max-width: 520px) {
+  body { font-size: 15px; }
+
+  .grid { grid-template-columns: 1fr; }
+
+  .pager { gap: 8px; margin-top: 28px; padding-top: 22px; }
+  .pager__num { min-width: 42px; height: 42px; font-size: 14px; }
+  .pager__next { height: 42px; padding: 0 18px; font-size: 13px; }
+
+  /* На телефоне окно занимает весь экран: так проще читать */
+  .modal { padding: 0; }
+  .modal__dialog {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+  .modal__media { flex-basis: 200px; height: 200px; }
+  .modal__media img { max-height: 165px; }
+  .modal__scroll { padding: 22px 18px 6px; }
+  .modal__foot { padding: 10px 18px 14px; }
+  .specs { grid-template-columns: 1fr 1fr; }
+  .modal__publisher { max-width: 100%; }
+  .legend { gap: 8px 12px; }
+}
+
+/* ---------- 11. Уменьшенное движение ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .card:hover { transform: none; }
+  .card:hover .card__media img { transform: none; }
+}

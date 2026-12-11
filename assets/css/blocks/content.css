@@ -1,0 +1,73 @@
+/* ==========================================================================
+   content.css — секция «Проектная деятельность»: заголовок, видео, текст.
+   ========================================================================== */
+
+.project-section {
+  padding: 60px 0;
+  background-color: var(--color-paper-soft);
+}
+
+.project-section__header {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.project-section__title {
+  position: relative;
+  margin-bottom: 30px;
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #000;
+}
+
+/* Декоративная линия под заголовком */
+.project-section__title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin: 15px auto 0;
+  background-color: var(--color-gold);
+  border-radius: 2px;
+}
+
+/* Блок с видео */
+.wedo {
+  margin: 40px 0;
+}
+
+.wedo__inner {
+  width: 100%;
+  background-color: #000;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Контейнер держит пропорцию 16:9 при любой ширине */
+.video-wrapper {
+  position: relative;
+  height: 0;
+  padding-bottom: 56.25%;
+  overflow: hidden;
+}
+
+.video-wrapper .video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Текст секции */
+.project-section__text {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  text-align: justify;
+  text-align-last: center;
+}

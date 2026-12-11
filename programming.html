@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Программирование — направление студии gitaramania.by</title>
+  <meta name="description"
+    content="Frontend-разработка в студии gitaramania.by: HTML, CSS и JavaScript на практике — через собственный сайт студии, с публикацией и работой с графикой.">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/main.css">
+  <link rel="stylesheet" href="./assets/css/print.css" media="print">
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#content">Перейти к содержанию</a>
+
+  <header class="header header--inner">
+    <div class="container">
+      <div class="header__inner">
+        <a class="logo" href="./index.html">gitaramania.by</a>
+        <a class="tel" href="tel:375444739481">+375 (44) 473-94-81</a>
+        <nav class="nav" id="nav" aria-label="Основная навигация">
+          <a class="nav__link" href="./index.html">Главная</a>
+          <a class="nav__link" href="./guitar.html">Гитара</a>
+          <a class="nav__link" href="./games.html">Настольные игры</a>
+          <a class="nav__link active" href="./programming.html" aria-current="page">Программирование</a>
+        </nav>
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+          <span class="burger__span"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="page-hero__crumbs" aria-label="Хлебные крошки">
+          <a href="./index.html">Главная</a>
+          <span aria-hidden="true">/</span>
+          <span>Программирование</span>
+        </nav>
+        <h1 class="page-hero__title">Программирование</h1>
+        <p class="page-hero__lead">
+          Frontend-разработка для подростков: HTML, CSS и JavaScript — на практике,
+          через собственный сайт студии. Не «курс в никуда», а работа, которую можно
+          открыть в браузере и показать.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-body">
+      <div class="container">
+        <div class="layout">
+          <div class="prose">
+            <h2>Как устроено направление</h2>
+            <p>
+              Обучение идёт в Студии экспериментальных проектов. Первая команда стартовала
+              в сентябре — шесть человек, для которых это был первый заход в профессию.
+              Вместе мы проходим пошаговые уроки и одновременно правим их: то, что не
+              сработало на занятии, возвращается в материалы.
+            </p>
+            <p>
+              Ученики не решают задачи «в вакууме»: они делают этот сайт и блог студии.
+              Каждая тема заканчивается видимым результатом — страницей, каталогом,
+              формой или исправленной ошибкой на живом проекте.
+            </p>
+
+            <div class="callout">
+              <p>
+                Практика устроена как у настоящей команды: есть задача, есть макет или образец,
+                есть проверка результата — и есть место, куда это выкладывается.
+              </p>
+            </div>
+
+            <h2>Чему учимся</h2>
+            <ul class="list">
+              <li class="list__item">HTML: семантическая разметка, ссылки, формы, доступность.</li>
+              <li class="list__item">CSS: БЭМ-блоки, сетки, адаптив и печатная версия страницы.</li>
+              <li class="list__item">JavaScript: данные, фильтры, модальные окна и работа с DOM — на примере <a href="./games.html">каталога игр</a>.</li>
+              <li class="list__item">Публикация: относительные пути, страница 404 и выкладка статического сайта на хостинг.</li>
+              <li class="list__item">Смежные инструменты: подготовка графики для сайта, видеомонтаж и работа с музыкальными программами.</li>
+            </ul>
+
+            <h2>Как проходит работа</h2>
+            <div class="tiles">
+              <div class="tile">
+                <p class="tile__title">Разбор образца</p>
+                <p class="tile__text">Сначала смотрим, как сделано у других: что именно нравится и как это повторить.</p>
+              </div>
+              <div class="tile">
+                <p class="tile__title">Свой шаг</p>
+                <p class="tile__text">Каждый делает свою версию шага: файлы сохраняются, сравниваются с образцом.</p>
+              </div>
+              <div class="tile">
+                <p class="tile__title">Проверка</p>
+                <p class="tile__text">Ссылки, один заголовок, подписи к картинкам, консоль без ошибок — как в реальной работе.</p>
+              </div>
+              <div class="tile">
+                <p class="tile__title">Материал</p>
+                <p class="tile__text">Текст, фото и слайды для сайта тоже готовят ученики — так тема закрепляется.</p>
+              </div>
+            </div>
+
+            <h2>Что в итоге</h2>
+            <p>
+              К концу года у направления есть работающий сайт и блог, а у ребят — опыт,
+              который можно показать: страницы, свёрстанные своими руками, и понимание,
+              из чего складывается проект от идеи до публикации. Для кого-то это первый шаг
+              в профессию, для кого-то — проверка, интересно ли это всерьёз.
+            </p>
+          </div>
+
+          <aside class="side-card" aria-label="Запись на занятие">
+            <h2 class="side-card__title">Записаться</h2>
+            <p class="side-card__text">
+              Позвоните — расскажем, как устроены занятия, и договоримся о первой встрече.
+            </p>
+            <a class="side-card__phone" href="tel:375444739481">+375 (44) 473-94-81</a>
+
+            <div class="side-card__nav">
+              <a class="side-card__link" href="./guitar.html">Гитара <span aria-hidden="true">→</span></a>
+              <a class="side-card__link" href="./games.html">Настольные игры <span aria-hidden="true">→</span></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-cta">
+      <div class="container">
+        <div class="page-cta__inner">
+          <div>
+            <h2 class="page-cta__title">Хотите попробовать?</h2>
+            <p class="page-cta__text">Позвоните в студию — обсудим, с чего начать именно вам.</p>
+          </div>
+          <a class="button" href="tel:375444739481">Позвонить в студию</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--about">
+          <a class="footer__brand" href="./index.html">gitaramania.by</a>
+          <p class="footer__text">
+            Объединение по интересам и студия экспериментальных проектов в Бобруйске:
+            гитара, настольная игротека и frontend-разработка.
+          </p>
+          <a class="footer__phone" href="tel:375444739481">+375 (44) 473-94-81</a>
+          <p class="footer__note">Студия экспериментальных проектов · Бобруйск</p>
+        </div>
+
+        <div class="footer__col">
+          <p class="footer__head">Направления</p>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="./guitar.html">Гитара</a></li>
+            <li><a class="footer__link" href="./games.html">Настольные игры</a></li>
+            <li><a class="footer__link" href="./programming.html">Программирование</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <p class="footer__head">Связаться</p>
+          <ul class="socials">
+            <li>
+              <a class="social" href="https://t.me/gitaramania" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </li>
+            <li>
+              <a class="social" href="https://vk.com/club189091276" target="_blank"
+                rel="noopener noreferrer">ВКонтакте</a>
+            </li>
+          </ul>
+          <p class="footer__note">Пишите в соцсети — ответим на вопросы о занятиях.</p>
+        </div>
+      </div>
+
+      <div class="footer__bar">
+        <p>© 2026 gitaramania.by</p>
+        <a class="footer__up" href="#top">Наверх</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/menu.js"></script>
+</body>
+
+</html>

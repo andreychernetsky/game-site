@@ -1,0 +1,197 @@
+/* ==========================================================================
+   header.css — шапка сайта: логотип, телефон, меню, бургер.
+   На главной шапка «плывёт» поверх первого экрана (position: absolute).
+   На внутренних страницах включается модификатор .header--inner: белая
+   полоса, тёмный текст и «липкое» поведение. Мобильные правила — в responsive.css.
+   ========================================================================== */
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  width: 100%;
+  line-height: 1.6;
+}
+
+/* Внутренние страницы: шапка стоит в потоке и остаётся на виду при прокрутке */
+.header--inner {
+  position: sticky;
+  background-color: var(--color-paper);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.header__inner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+}
+
+/* Логотип */
+.logo {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-paper);
+  text-decoration: none;
+  transition: color 0.2s linear;
+}
+
+.logo:hover {
+  color: var(--color-gold);
+}
+
+.header--inner .logo {
+  color: var(--color-ink);
+}
+
+.header--inner .logo:hover {
+  color: var(--color-violet);
+}
+
+/* Телефон */
+.tel {
+  color: var(--color-gold);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s linear;
+}
+
+.tel:hover {
+  color: var(--color-violet);
+}
+
+/* На белом фоне золото почти не читается — на внутренних страницах номер фиолетовый */
+.header--inner .tel {
+  color: var(--color-violet);
+}
+
+.header--inner .tel:hover {
+  color: var(--color-ink);
+}
+
+/* Меню */
+.nav {
+  display: flex;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--color-paper);
+}
+
+.header--inner .nav {
+  color: var(--color-ink);
+}
+
+.nav__link {
+  position: relative;
+  display: inline-block;
+  margin: 0 15px;
+  vertical-align: top;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s linear;
+}
+
+/* Зелёная черта под ссылкой при наведении и у активного пункта */
+.nav__link::after {
+  content: "";
+  position: absolute;
+  top: 80%;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-green);
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+
+.nav__link:hover::after,
+.nav__link:active::after,
+.nav__link.active::after {
+  opacity: 1;
+}
+
+/* Активный пункт на тёмном фото — золотой: фиолетовый на нём почти не виден */
+.nav__link.active {
+  color: var(--color-gold);
+}
+
+.header--inner .nav__link.active {
+  color: var(--color-violet);
+}
+
+/* Бургер: на десктопе скрыт, появляется в мобильной версии */
+.burger {
+  position: relative;
+  display: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: transparent;
+  z-index: 110;
+  cursor: pointer;
+}
+
+.burger__span {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin: auto;
+  background: var(--color-paper);
+  transition: all 0.2s linear;
+}
+
+.burger__span::before,
+.burger__span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--color-paper);
+  transition: all 0.2s linear;
+}
+
+.burger__span::before {
+  bottom: -8px;
+}
+
+.burger__span::after {
+  bottom: 8px;
+}
+
+/* На белой шапке полоски бургера тёмные */
+.header--inner .burger__span,
+.header--inner .burger__span::before,
+.header--inner .burger__span::after {
+  background: var(--color-ink);
+}
+
+/* Открытое меню: средняя полоска исчезает, крайние образуют крестик */
+.burger.active .burger__span {
+  background: none;
+}
+
+.burger.active .burger__span::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.burger.active .burger__span::after {
+  bottom: 0;
+  transform: rotate(-425deg);
+}

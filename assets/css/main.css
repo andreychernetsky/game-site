@@ -1,0 +1,13 @@
+/* main.css — диспетчер стилей (шаг 09).
+   Правил здесь нет: только подключение файлов.
+   Порядок важен: базовые правила → блоки → адаптив (responsive.css последним).
+   Стили каталога подключаются отдельно и только на странице games.html. */
+@import "base.css";
+@import "blocks/header.css";
+@import "blocks/hero.css";
+@import "blocks/slider.css";
+@import "blocks/content.css";
+@import "blocks/directions.css";
+@import "blocks/page.css";
+@import "blocks/footer.css";
+@import "responsive.css";

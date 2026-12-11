@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>gitaramania.by — музыкальная студия: гитара, настольные игры, программирование</title>
+  <meta name="description"
+    content="Студия экспериментальных проектов gitaramania.by в Бобруйске: занятия на гитаре, настольная игротека и frontend-разработка для подростков.">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <!-- Swiper лежит локально: страница работает без интернета -->
+  <link rel="stylesheet" href="./assets/vendor/swiper-bundle.min.css">
+  <link rel="stylesheet" href="./assets/css/main.css">
+  <!-- Отдельная таблица стилей только для печати -->
+  <link rel="stylesheet" href="./assets/css/print.css" media="print">
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#directions">Перейти к направлениям</a>
+
+  <header class="header">
+    <div class="container">
+      <div class="header__inner">
+        <a class="logo" href="./index.html">gitaramania.by</a>
+        <a class="tel" href="tel:375444739481">+375 (44) 473-94-81</a>
+        <nav class="nav" id="nav" aria-label="Основная навигация">
+          <a class="nav__link active" href="./index.html" aria-current="page">Главная</a>
+          <a class="nav__link" href="./guitar.html">Гитара</a>
+          <a class="nav__link" href="./games.html">Настольные игры</a>
+          <a class="nav__link" href="./programming.html">Программирование</a>
+        </nav>
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+          <span class="burger__span"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" id="hero">
+      <div class="container">
+        <h1 class="visually-hidden">gitaramania.by — музыкальная студия</h1>
+        <div class="intro__inner">
+          <div class="swiper gallery-slider">
+            <!-- Обязательная обёртка слайдов Swiper -->
+            <div class="swiper-wrapper gallery-slider__wrapper">
+              <div class="swiper-slide gallery-slider__slide" id="slide-game">
+                <a class="gallery-slider__link" href="./games.html">
+                  <img class="gallery-slider__img" src="./assets/img/slider/game.jpg"
+                    alt="Настольная игротека: занятие по развитию познавательных способностей">
+                </a>
+              </div>
+              <div class="swiper-slide gallery-slider__slide" id="slide-guitar">
+                <a class="gallery-slider__link" href="./guitar.html">
+                  <img class="gallery-slider__img" src="./assets/img/slider/giutara.jpg"
+                    alt="Обучение игре на гитаре: занятие с педагогом">
+                </a>
+              </div>
+              <div class="swiper-slide gallery-slider__slide" id="slide-programm">
+                <a class="gallery-slider__link" href="./programming.html">
+                  <img class="gallery-slider__img" src="./assets/img/slider/programm.jpg"
+                    alt="Программирование: вёрстка сайтов на HTML и CSS">
+                </a>
+              </div>
+            </div>
+
+            <!-- Управление: точки и стрелки -->
+            <div class="swiper-pagination gallery-slider__pagination"></div>
+            <div class="swiper-button-prev gallery-slider__button-prev"></div>
+            <div class="swiper-button-next gallery-slider__button-next"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="directions" id="directions">
+      <div class="container">
+        <div class="directions__head">
+          <p class="eyebrow">Направления</p>
+          <h2 class="directions__title">Три направления студии</h2>
+          <p class="directions__lead">
+            У каждого направления своя страница: что происходит на занятиях, чему учимся
+            и как записаться. Карусель выше тоже кликабельная — можно начать с неё.
+          </p>
+        </div>
+
+        <ul class="directions__grid">
+          <li class="direction-card">
+            <a class="direction-card__link" href="./guitar.html">
+              <span class="direction-card__media">
+                <img class="direction-card__img" src="./assets/img/slider/giutara.jpg"
+                  alt="Занятие на гитаре в студии gitaramania.by">
+              </span>
+              <span class="direction-card__body">
+                <span class="direction-card__kicker">01 · Музыка</span>
+                <span class="direction-card__title">Гитара</span>
+                <span class="direction-card__text">
+                  Первые аккорды, ритм и разбор песен — с теорией, которая сразу идёт в дело.
+                </span>
+                <span class="direction-card__more">Смотреть страницу<span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+
+          <li class="direction-card">
+            <a class="direction-card__link" href="./games.html">
+              <span class="direction-card__media">
+                <img class="direction-card__img" src="./assets/img/slider/game.jpg"
+                  alt="Настольная игротека студии: игра за столом">
+              </span>
+              <span class="direction-card__body">
+                <span class="direction-card__kicker">02 · Игротека</span>
+                <span class="direction-card__title">Настольные игры</span>
+                <span class="direction-card__text">
+                  Каталог из двадцати восьми игр и игротека, которая развивает счёт, внимание и память.
+                </span>
+                <span class="direction-card__more">Смотреть страницу<span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+
+          <li class="direction-card">
+            <a class="direction-card__link" href="./programming.html">
+              <span class="direction-card__media">
+                <img class="direction-card__img" src="./assets/img/slider/programm.jpg"
+                  alt="Занятие по программированию: вёрстка сайта">
+              </span>
+              <span class="direction-card__body">
+                <span class="direction-card__kicker">03 · Цифровые технологии</span>
+                <span class="direction-card__title">Программирование</span>
+                <span class="direction-card__text">
+                  Frontend на практике: HTML, CSS и JavaScript через собственный сайт студии.
+                </span>
+                <span class="direction-card__more">Смотреть страницу<span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project-section" id="projects">
+      <div class="container">
+        <div class="project-section__header">
+          <h2 class="project-section__title">Ютьюбная (Проектная деятельность)</h2>
+
+          <div class="wedo">
+            <div class="wedo__inner">
+              <!-- Контейнер держит пропорцию видео 16:9 при любой ширине -->
+              <div class="video-wrapper">
+                <video class="video" controls preload="metadata"
+                  poster="./assets/img/poster.jpg"
+                  src="./media/obzor-proektov-1.mp4"></video>
+              </div>
+            </div>
+          </div>
+
+          <p class="project-section__text">
+            Благодаря такой ютьюбной ребята смогут учиться делать видеопрезентации, работать с необходимым
+            оборудованием и писать проекты по улучшению образовательного процесса в дополнительном образовании.
+            Это позволит им не только пробовать себя в новом деле, но и демонстрировать конечный вариант проекта
+            с пошаговым описанием от старта до запуска в онлайн-формате.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--about">
+          <a class="footer__brand" href="./index.html">gitaramania.by</a>
+          <p class="footer__text">
+            Объединение по интересам и студия экспериментальных проектов в Бобруйске:
+            гитара, настольная игротека и frontend-разработка.
+          </p>
+          <a class="footer__phone" href="tel:375444739481">+375 (44) 473-94-81</a>
+          <p class="footer__note">Студия экспериментальных проектов · Бобруйск</p>
+        </div>
+
+        <div class="footer__col">
+          <p class="footer__head">Направления</p>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="./guitar.html">Гитара</a></li>
+            <li><a class="footer__link" href="./games.html">Настольные игры</a></li>
+            <li><a class="footer__link" href="./programming.html">Программирование</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <p class="footer__head">Связаться</p>
+          <ul class="socials">
+            <li>
+              <a class="social" href="https://t.me/gitaramania" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </li>
+            <li>
+              <a class="social" href="https://vk.com/club189091276" target="_blank"
+                rel="noopener noreferrer">ВКонтакте</a>
+            </li>
+          </ul>
+          <p class="footer__note">Пишите в соцсети — ответим на вопросы о занятиях.</p>
+        </div>
+      </div>
+
+      <div class="footer__bar">
+        <p>© 2026 gitaramania.by</p>
+        <a class="footer__up" href="#top">Наверх</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/vendor/swiper-bundle.min.js"></script>
+  <script src="./assets/js/menu.js"></script>
+  <script src="./assets/js/slider.js"></script>
+</body>
+
+</html>

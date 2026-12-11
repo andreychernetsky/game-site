@@ -1,0 +1,23 @@
+/* ==========================================================================
+   hero.css — первый экран (шаги 04+).
+   Текст уступает место карусели: заголовок остаётся только для скринридеров
+   (см. .visually-hidden в base.css), а визуально секцию заполняет слайдер.
+   ========================================================================== */
+
+.intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 750px;
+  padding-top: 100px;
+  color: var(--color-paper);
+  background-image: url("../../img/fone.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+
+.intro__inner {
+  width: 100%;
+}

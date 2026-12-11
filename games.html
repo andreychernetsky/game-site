@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настольные игры — игротека студии gitaramania.by</title>
+  <meta name="description"
+    content="Игротека студии gitaramania.by: двадцать восемь настольных игр с поиском, фильтром по жанру, сортировкой и подробной карточкой каждой игры.">
+  <meta name="theme-color" content="#dcae08">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/main.css">
+  <!-- Стили каталога подключаются только на этой странице -->
+  <link rel="stylesheet" href="./assets/css/blocks/catalog.css">
+  <link rel="stylesheet" href="./assets/css/print.css" media="print">
+  <!-- Без JS каталог не соберётся, поэтому класс .js отключает «анимацию появления» -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#catalog">Перейти к каталогу</a>
+
+  <!-- ======================================================================
+       Спрайт иконок: один раз рисуем SVG-символы и переиспользуем через <use>.
+       Так иконки не дублируются в разметке карточек, которые рендерит JS.
+       ====================================================================== -->
+  <svg class="sprite" aria-hidden="true" width="0" height="0">
+    <defs>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="8" r="3.2"></circle>
+          <path d="M3.2 19.2c0-3.4 2.7-5.6 5.8-5.6s5.8 2.2 5.8 5.6"></path>
+          <path d="M16.2 5.4a3.2 3.2 0 0 1 0 5.6"></path>
+          <path d="M18.3 19.2c0-2.6-.9-4.2-2.4-5"></path>
+        </g>
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8.5"></circle>
+          <path d="M12 7.5V12l3 1.9"></path>
+        </g>
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="10.8" cy="10.8" r="6.3"></circle>
+          <path d="m15.6 15.6 4 4"></path>
+        </g>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </g>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 12h15"></path>
+          <path d="m13.5 6 6 6-6 6"></path>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="header header--inner">
+    <div class="container">
+      <div class="header__inner">
+        <a class="logo" href="./index.html">gitaramania.by</a>
+        <a class="tel" href="tel:375444739481">+375 (44) 473-94-81</a>
+        <nav class="nav" id="nav" aria-label="Основная навигация">
+          <a class="nav__link" href="./index.html">Главная</a>
+          <a class="nav__link" href="./guitar.html">Гитара</a>
+          <a class="nav__link active" href="./games.html" aria-current="page">Настольные игры</a>
+          <a class="nav__link" href="./programming.html">Программирование</a>
+        </nav>
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+          <span class="burger__span"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="page-hero__crumbs" aria-label="Хлебные крошки">
+          <a href="./index.html">Главная</a>
+          <span aria-hidden="true">/</span>
+          <span>Настольные игры</span>
+        </nav>
+        <h1 class="page-hero__title">Настольные игры</h1>
+        <p class="page-hero__lead">
+          Игротека по развитию познавательных способностей: счёт, внимание, зрительная память,
+          мелкая моторика и умение договариваться за столом. Ниже — каталог из двадцати
+          восьми игр, которые уже есть в игротеке.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-body">
+      <div class="container">
+        <div class="layout">
+          <div class="prose">
+            <h2>Об игротеке</h2>
+            <p>
+              Настольная игротека — одно из развивающихся направлений студии. Она выросла
+              из уроков гитары: сначала это была короткая десяти-пятнадцатиминутная
+              пауза-разгрузка, а в феврале 2022 года игротека прошла отдельным мероприятием
+              для ребят 14–18 лет.
+            </p>
+            <p>
+              Игры подбираются под задачу: одни тренируют счёт, другие — внимательность
+              и зрительную память, третьи — мелкую моторику и речь. За столом видно,
+              кому что интересно, — и это помогает подбирать следующие игры точнее.
+            </p>
+            <ul class="list">
+              <li class="list__item">Игры на счёт — арифметика без тренировочных листов.</li>
+              <li class="list__item">Игры на внимание и зрительную память.</li>
+              <li class="list__item">Игры на мелкую моторику и пространственные связи.</li>
+              <li class="list__item">Командные партии — умение договариваться и играть по правилам.</li>
+            </ul>
+            <p>
+              Каталог ниже — не «витрина магазина», а рабочая полка игротеки. Ищите по названию,
+              механике или автору, фильтруйте по жанру и открывайте карточку: там характеристики,
+              описание и блок «Почему стоит».
+            </p>
+          </div>
+
+          <aside class="side-card" aria-label="Связаться со студией">
+            <h2 class="side-card__title">Прийти на игротеку</h2>
+            <p class="side-card__text">
+              Позвоните — расскажем, как попасть за стол, и ответим на вопросы о занятиях.
+            </p>
+            <a class="side-card__phone" href="tel:375444739481">+375 (44) 473-94-81</a>
+
+            <div class="side-card__nav">
+              <a class="side-card__link" href="./guitar.html">Гитара <span aria-hidden="true">→</span></a>
+              <a class="side-card__link" href="./programming.html">Программирование <span aria-hidden="true">→</span></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section catalog" id="catalog">
+      <div class="wrap">
+
+        <!-- ---------- Шапка каталога ---------- -->
+        <div class="section__head section__head--catalog">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__rule"></span>ОБЗОР</p>
+            <h2 class="section__title">Каталог игр</h2>
+            <p class="section__note">
+              Двадцать восемь игр, которые уже есть в игротеке, — от первых развивающих коробок до тяжёлых стратегий.
+              Фильтруйте по жанру, ищите по названию, механике или автору.
+            </p>
+          </div>
+        </div>
+
+        <!-- ---------- Панель фильтрации ---------- -->
+        <div class="controls">
+          <div class="controls__row">
+            <!-- Живой поиск: input события input, а не change -->
+            <label class="search">
+              <svg class="icon search__icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <span class="visually-hidden">Поиск по каталогу</span>
+              <input type="search" id="search" placeholder="Название, механика, автор…" autocomplete="off">
+            </label>
+
+            <!-- Сортировка: значение select читает обработчик change -->
+            <label class="select">
+              <span class="visually-hidden">Сортировка</span>
+              <select id="sort">
+                <option value="featured">Рекомендуемые</option>
+                <option value="complexity-asc">По сложности: возрастание</option>
+                <option value="complexity-desc">По сложности: убывание</option>
+                <option value="alpha">По алфавиту</option>
+                <option value="time">По длительности</option>
+              </select>
+              <svg class="icon select__arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </label>
+          </div>
+
+          <!-- Кнопки-пилюли жанров собирает JS: их количество и счётчики зависят от данных -->
+          <div class="filters" id="filters" role="group" aria-label="Фильтр по жанру"></div>
+
+          <!-- Легенда: расшифровка иконок карточки -->
+          <p class="legend">
+            <span class="legend__title">В карточке:</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>игроки</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>время партии</span>
+            <span><span class="legend__age">10+</span>возраст</span>
+            <span><span class="legend__dots"><i class="on"></i><i class="on"></i><i></i><i></i></span>сложность 1–4</span>
+          </p>
+        </div>
+
+        <!-- ---------- Счётчик результатов и сброс ---------- -->
+        <div class="catalog__bar">
+          <p class="catalog__count" id="result-count" aria-live="polite"></p>
+          <button class="reset" type="button" id="reset" hidden>Сбросить фильтры</button>
+        </div>
+
+        <!-- ---------- Сетка карточек: сюда JS печатает разметку из GAMES ---------- -->
+        <div class="grid" id="grid"></div>
+
+        <!-- ---------- Пустое состояние ---------- -->
+        <div class="empty" id="empty" hidden>
+          <p class="empty__title">Ничего не нашлось</p>
+          <p class="empty__text">Попробуйте другой жанр или сократите запрос — в игротеке точно есть что-то подходящее.</p>
+          <button class="btn btn--ghost btn--sm" type="button" id="empty-reset">Показать все игры</button>
+        </div>
+
+        <nav class="pager" id="pager" aria-label="Страницы каталога" hidden></nav>
+
+        <noscript>
+          <p class="noscript">Для работы каталога нужен JavaScript. Включите его — и все двадцать восемь игр появятся на этой странице.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="page-cta">
+      <div class="container">
+        <div class="page-cta__inner">
+          <div>
+            <h2 class="page-cta__title">Хотите сыграть?</h2>
+            <p class="page-cta__text">Позвоните в студию — расскажем про игротеку и занятия.</p>
+          </div>
+          <a class="button" href="tel:375444739481">Позвонить в студию</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--about">
+          <a class="footer__brand" href="./index.html">gitaramania.by</a>
+          <p class="footer__text">
+            Объединение по интересам и студия экспериментальных проектов в Бобруйске:
+            гитара, настольная игротека и frontend-разработка.
+          </p>
+          <a class="footer__phone" href="tel:375444739481">+375 (44) 473-94-81</a>
+          <p class="footer__note">Студия экспериментальных проектов · Бобруйск</p>
+        </div>
+
+        <div class="footer__col">
+          <p class="footer__head">Направления</p>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="./guitar.html">Гитара</a></li>
+            <li><a class="footer__link" href="./games.html">Настольные игры</a></li>
+            <li><a class="footer__link" href="./programming.html">Программирование</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <p class="footer__head">Связаться</p>
+          <ul class="socials">
+            <li>
+              <a class="social" href="https://t.me/gitaramania" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </li>
+            <li>
+              <a class="social" href="https://vk.com/club189091276" target="_blank"
+                rel="noopener noreferrer">ВКонтакте</a>
+            </li>
+          </ul>
+          <p class="footer__note">Пишите в соцсети — ответим на вопросы о занятиях.</p>
+        </div>
+      </div>
+
+      <div class="footer__bar">
+        <p>© 2026 gitaramania.by</p>
+        <a class="footer__up" href="#top">Наверх</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Модальное окно. Разметка постоянная, JS только подставляет данные игры.
+       Пустые узлы (#modal-title, #modal-specs и т. д.) — «места» под текст.
+       ====================================================================== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal__close" type="button" data-close aria-label="Закрыть карточку">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+
+      <!-- Левая колонка: крупная коробка на светлом фоне -->
+      <div class="modal__media">
+        <img id="modal-img" src="./assets/img/games/ticket-to-ride.webp" alt="" width="760" height="760">
+        <span class="modal__kind" id="modal-kind" hidden>Дополнение</span>
+      </div>
+
+      <!-- Правая колонка: текст прокручивается, а подвал со стрелками остаётся на месте -->
+      <div class="modal__content">
+        <div class="modal__scroll">
+          <p class="modal__eyebrow" id="modal-genre"></p>
+          <h2 class="modal__title" id="modal-title"></h2>
+          <p class="modal__sub" id="modal-sub"></p>
+          <p class="modal__lead" id="modal-lead"></p>
+
+          <dl class="specs" id="modal-specs"></dl>
+
+          <div class="modal__copy" id="modal-copy"></div>
+
+          <p class="modal__label">Механики</p>
+          <div class="chips" id="modal-chips"></div>
+
+          <blockquote class="why" id="modal-why"></blockquote>
+        </div>
+
+        <div class="modal__foot">
+          <p class="modal__publisher" id="modal-publisher"></p>
+
+          <!-- Перелистывание игр без закрытия окна -->
+          <div class="modal__nav">
+            <button class="round-btn" type="button" id="modal-prev" aria-label="Предыдущая игра">
+              <svg class="icon" aria-hidden="true" style="transform: rotate(180deg)"><use href="#i-arrow"></use></svg>
+            </button>
+
+            <span class="modal__counter" id="modal-counter"></span>
+
+            <button class="round-btn" type="button" id="modal-next" aria-label="Следующая игра">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/menu.js"></script>
+  <script src="./assets/js/catalog.js"></script>
+</body>
+
+</html>

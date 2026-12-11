@@ -1,0 +1,242 @@
+/* ==========================================================================
+   responsive.css — планшет и телефон (шаг 09).
+   Подключается последним в main.css, чтобы перекрывать десктопные правила.
+   Порядок блоков: 1024 → 900 → 768 → 480 → 400 (от широкого к узкому).
+   ========================================================================== */
+
+/* Планшет в альбомной ориентации: колонки страницы направления чуть плотнее */
+@media (max-width: 1024px) {
+  .layout {
+    gap: 34px;
+  }
+
+  .directions__grid {
+    gap: 16px;
+  }
+
+  .footer__grid {
+    gap: 30px;
+  }
+}
+
+/* Узкий планшет: одна колонка, карточка записи больше не «липнет» */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .side-card {
+    position: static;
+  }
+
+  .directions__grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__col--about {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Шапка: логотип — телефон — бургер в одну строку */
+  .header__inner {
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  .tel {
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  /* Бургер становится видимым и встаёт в общий ряд, а не поверх телефона */
+  .burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 30px;
+  }
+
+  /* Меню превращается в полноэкранную белую панель */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-paper);
+    color: var(--color-text);
+    z-index: 105;
+  }
+
+  .nav.active {
+    display: flex;
+  }
+
+  /* На белой панели золото плохо читается, поэтому активный пункт — фиолетовый */
+  .nav__link.active {
+    color: var(--color-violet);
+  }
+
+  /* В вертикальном меню черта должна идти под текстом, а не перечёркивать его */
+  .nav__link::after {
+    top: auto;
+    bottom: -6px;
+  }
+
+  /* Крестик поверх белой панели должен быть тёмным */
+  .burger.active .burger__span::before,
+  .burger.active .burger__span::after {
+    background: var(--color-text);
+  }
+
+  /* Первый экран больше не «висит» пустым полем */
+  .intro {
+    min-height: auto;
+    padding: 110px 0 50px;
+  }
+
+  /* Слайдер и управление компактнее */
+  .gallery-slider {
+    margin: 30px auto;
+  }
+
+  .gallery-slider__button-next,
+  .gallery-slider__button-prev {
+    --swiper-navigation-size: 38px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .gallery-slider__button-next::after,
+  .gallery-slider__button-prev::after {
+    font-size: 14px;
+  }
+
+  .gallery-slider__pagination {
+    --swiper-pagination-bottom: 10px;
+    gap: 5px;
+  }
+
+  /* Контент секции */
+  .project-section {
+    padding: 40px 0;
+  }
+
+  .project-section__title {
+    font-size: 1.8rem;
+  }
+
+  .project-section__text {
+    font-size: 1.05rem;
+    text-align: left;
+  }
+
+  /* Внутренние страницы: меньше отступов, заголовок ближе к крошкам */
+  .page-hero {
+    padding: 40px 0 46px;
+  }
+
+  .page-body {
+    padding: 40px 0 52px;
+  }
+
+  .prose h2 {
+    margin-top: 34px;
+  }
+
+  .prose p {
+    font-size: 1rem;
+  }
+
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .page-cta {
+    padding: 38px 0;
+  }
+
+  .page-cta__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .directions {
+    padding: 48px 0 18px;
+  }
+
+  .footer {
+    padding: 44px 0 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-section__title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .wedo {
+    margin: 25px 0;
+  }
+
+  .project-section__text {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .page-hero__title::after {
+    margin-top: 14px;
+  }
+
+  .side-card {
+    padding: 22px 20px;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer__col--about {
+    grid-column: auto;
+  }
+
+  .footer__text {
+    max-width: 100%;
+  }
+}
+
+/* Очень узкие телефоны: уменьшаем логотип и номер, чтобы всё влезло в строку */
+@media (max-width: 400px) {
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  .tel {
+    font-size: 0.85rem;
+  }
+
+  .page-hero {
+    padding: 32px 0 38px;
+  }
+}

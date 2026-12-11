@@ -1,0 +1,87 @@
+/* ==========================================================================
+   print.css — версия для печати (шаг 09).
+   Подключается отдельным <link media="print">, поэтому обёртка @media не нужна:
+   эти правила работают только в режиме печати.
+   ========================================================================== */
+
+.header,
+.gallery-slider,
+.wedo,
+.directions,
+.side-card,
+.page-cta,
+.footer,
+.button {
+  display: none;
+}
+
+body {
+  background: #fff;
+  color: #000;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.intro {
+  min-height: 0;
+  padding: 0 0 20px;
+  background: none;
+}
+
+/* Полоса с фото на печати превращается в обычный заголовок */
+.page-hero {
+  padding: 0 0 16px;
+  color: #000;
+  background: none;
+}
+
+.page-hero__crumbs {
+  display: none;
+}
+
+.page-hero__title,
+.page-hero__lead {
+  color: #000;
+}
+
+.page-hero__title::after {
+  display: none;
+}
+
+.page-hero__lead {
+  font-size: 12pt;
+}
+
+.project-section,
+.page-body {
+  padding: 0;
+  background: none;
+}
+
+.project-section__title,
+.prose h2 {
+  margin-bottom: 12px;
+  font-size: 1.5rem;
+}
+
+.project-section__title::after {
+  display: none;
+}
+
+.project-section__text,
+.prose p,
+.list__item {
+  font-size: 12pt;
+  line-height: 1.5;
+  color: #000;
+  text-align: left;
+  text-align-last: left;
+}
+
+.layout {
+  display: block;
+}
+
+.tile {
+  border: 1px solid #ccc;
+  box-shadow: none;
+}
